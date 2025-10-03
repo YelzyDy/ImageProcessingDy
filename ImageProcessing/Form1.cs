@@ -11,19 +11,23 @@ namespace ImageProcessing
         private FilterInfoCollection videoDevices;
         private VideoCaptureDevice videoSource;
         private Bitmap currentFrame;
-        private Bitmap imageA;
-        private Bitmap imageB;
+        private Bitmap imageA,imageB, colorGreen;
         private bool isCameraRunning = false;
 
         public Form1()
         {
             InitializeComponent();
+            saveFileDialog1.Filter = "JPEG Image|*.jpg;*.jpeg|PNG Image|*.png|Bitmap Image|*.bmp|GIF Image|*.gif";
+            saveFileDialog1.Title = "Save Image As";
         }
 
         private void Form1_Load(object sender, EventArgs e)
         {
             try
             {
+                base.OnShown(e);
+                this.Size = new Size(1025, 350); // or your desired size
+                this.WindowState = FormWindowState.Normal;
                 videoDevices = new FilterInfoCollection(FilterCategory.VideoInputDevice);
 
                 if (videoDevices.Count == 0)
@@ -55,14 +59,26 @@ namespace ImageProcessing
                 {
                     pictureBox1.Invoke(new Action<Bitmap>((f) =>
                     {
+                        if (pictureBox1.Image != null)
+                            pictureBox1.Image.Dispose();
+
                         UpdatePictureBox(pictureBox1, f);
-                        currentFrame = new Bitmap(f); // Update current frame for processing
+
+                        if (currentFrame != null)
+                            currentFrame.Dispose();
+                        currentFrame = new Bitmap(f);
                     }), frame);
                 }
                 else
                 {
+                    if (pictureBox1.Image != null)
+                        pictureBox1.Image.Dispose();
+
                     UpdatePictureBox(pictureBox1, frame);
-                    currentFrame = new Bitmap(frame); // Update current frame for processing
+
+                    if (currentFrame != null)
+                        currentFrame.Dispose();
+                    currentFrame = new Bitmap(frame);
                 }
             }
             catch (Exception ex)
@@ -70,6 +86,7 @@ namespace ImageProcessing
                 System.Diagnostics.Debug.WriteLine($"Camera frame error: {ex.Message}");
             }
         }
+
 
         private void UpdatePictureBox(PictureBox pictureBox, Bitmap image)
         {
@@ -186,8 +203,33 @@ namespace ImageProcessing
 
             try
             {
-                Bitmap result = ImageProcessor.SubtractImages(imageA, imageB, 30);
-                UpdatePictureBox(pictureBox3, result); // Show result in RIGHT box
+                colorGreen?.Dispose();
+                colorGreen = new Bitmap(imageA.Width, imageA.Height);
+
+                Bitmap back = new Bitmap(imageB, imageA.Size);
+
+                Color green = Color.FromArgb(0, 255, 0);
+                int greygreen = green.G;
+                int threshold = 30; // adjustable threshold
+
+                for (int x = 0; x < imageA.Width; x++)
+                {
+                    for (int y = 0; y < imageA.Height; y++)
+                    {
+                        Color pixel = imageA.GetPixel(x, y);
+                        Color backPixel = back.GetPixel(x, y);
+
+                        int diff = Math.Abs(pixel.G - greygreen);
+
+                        if (diff <= threshold)
+                            colorGreen.SetPixel(x, y, backPixel);
+                        else
+                            colorGreen.SetPixel(x, y, pixel);
+                    }
+                }
+
+                UpdatePictureBox(pictureBox3, colorGreen);
+
                 MessageBox.Show("Green screen removal complete!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
@@ -196,24 +238,7 @@ namespace ImageProcessing
             }
         }
 
-        // Menu: Load image for processing (camera/input workflow)
-        //private void loadToolStripMenuItem_Click(object sender, EventArgs e)
-        //{
-        //    if (openFileDialog1.ShowDialog() == DialogResult.OK)
-        //    {
-        //        try
-        //        {
-        //            currentFrame?.Dispose();
-        //            var image = new Bitmap(openFileDialog1.FileName);
-        //            UpdatePictureBox(pictureBox1, image); // Show in left box for processing
-        //            currentFrame = new Bitmap(image);
-        //        }
-        //        catch (Exception ex)
-        //        {
-        //            MessageBox.Show($"Error loading image: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-        //        }
-        //    }
-        //}
+
 
         // Capture frame from camera for processing
         private void btnCaptureFrame_Click(object sender, EventArgs e)
@@ -275,26 +300,40 @@ namespace ImageProcessing
 
         private void ApplyFilterToCurrentFrame(Func<Bitmap, Bitmap> filter)
         {
-            // Use pictureBox2 as source for filters
-            if (pictureBox2.Image != null)
+            try
             {
-                try
+                // If no frame captured yet (no image in pictureBox2), auto-capture from currentFrame or live preview
+                if (pictureBox2.Image == null)
                 {
-                    var sourceImage = new Bitmap(pictureBox2.Image);
-                    var filteredImage = filter(sourceImage);
-                    UpdatePictureBox(pictureBox2, filteredImage);
-                    sourceImage.Dispose();
+                    if (currentFrame != null)
+                    {
+                        var captureCopy = new Bitmap(currentFrame);
+                        UpdatePictureBox(pictureBox2, captureCopy);
+                    }
+                    else if (pictureBox1.Image != null)
+                    {
+                        var liveCopy = new Bitmap(pictureBox1.Image);
+                        UpdatePictureBox(pictureBox2, liveCopy);
+                        currentFrame = new Bitmap(liveCopy);
+                    }
+                    else
+                    {
+                        MessageBox.Show("No image available to apply filter. Please start camera or load an image first.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Error applying filter: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+
+                var sourceImage = new Bitmap(pictureBox2.Image);
+                var filteredImage = filter(sourceImage);
+                UpdatePictureBox(pictureBox2, filteredImage);
+                sourceImage.Dispose();
             }
-            else
+            catch (Exception ex)
             {
-                MessageBox.Show("No image available to apply filter. Please load or capture an image first.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show($"Error applying filter: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
 
         private void saveToolStripMenuItem1_Click(object sender, EventArgs e)
         {
@@ -304,7 +343,30 @@ namespace ImageProcessing
                 {
                     try
                     {
-                        pictureBox2.Image.Save(saveFileDialog1.FileName);
+                        var extension = System.IO.Path.GetExtension(saveFileDialog1.FileName).ToLower();
+                        System.Drawing.Imaging.ImageFormat format = System.Drawing.Imaging.ImageFormat.Png;
+
+                        switch (extension)
+                        {
+                            case ".bmp":
+                                format = System.Drawing.Imaging.ImageFormat.Bmp;
+                                break;
+                            case ".jpg":
+                            case ".jpeg":
+                                format = System.Drawing.Imaging.ImageFormat.Jpeg;
+                                break;
+                            case ".gif":
+                                format = System.Drawing.Imaging.ImageFormat.Gif;
+                                break;
+                            case ".png":
+                                format = System.Drawing.Imaging.ImageFormat.Png;
+                                break;
+                            default:
+                                MessageBox.Show("Unsupported file extension. Defaulting to PNG.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                break;
+                        }
+
+                        pictureBox2.Image.Save(saveFileDialog1.FileName, format);
                         MessageBox.Show("Image saved successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                     catch (Exception ex)
@@ -315,7 +377,47 @@ namespace ImageProcessing
             }
         }
 
+
         private void timer1_Tick(object sender, EventArgs e) { }
+
+        private void btnSaveResult_Click(object sender, EventArgs e)
+        {
+            if (pictureBox3.Image != null)
+            {
+                using (SaveFileDialog saveDialog = new SaveFileDialog())
+                {
+                    saveDialog.Filter = "JPEG Image|*.jpg;*.jpeg|PNG Image|*.png|Bitmap Image|*.bmp|GIF Image|*.gif";
+                    saveDialog.Title = "Save Green Screen Result";
+                    if (saveDialog.ShowDialog() == DialogResult.OK)
+                    {
+                        try
+                        {
+                            var extension = System.IO.Path.GetExtension(saveDialog.FileName).ToLower();
+                            System.Drawing.Imaging.ImageFormat format = System.Drawing.Imaging.ImageFormat.Png;
+                            switch (extension)
+                            {
+                                case ".bmp": format = System.Drawing.Imaging.ImageFormat.Bmp; break;
+                                case ".jpg":
+                                case ".jpeg": format = System.Drawing.Imaging.ImageFormat.Jpeg; break;
+                                case ".gif": format = System.Drawing.Imaging.ImageFormat.Gif; break;
+                                case ".png": format = System.Drawing.Imaging.ImageFormat.Png; break;
+                            }
+                            pictureBox3.Image.Save(saveDialog.FileName, format);
+                            MessageBox.Show("Result image saved successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show($"Error saving result image: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        }
+                    }
+                }
+            }
+            else
+            {
+                MessageBox.Show("No result image to save.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {

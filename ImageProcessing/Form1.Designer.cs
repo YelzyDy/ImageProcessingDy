@@ -1,4 +1,6 @@
-﻿namespace ImageProcessing
+﻿using System.Windows.Forms;
+
+namespace ImageProcessing
 {
     partial class Form1
     {
@@ -26,6 +28,7 @@
         private System.Windows.Forms.Button btnLoadBackground;
         private System.Windows.Forms.Button btnSubtract;
         private System.Windows.Forms.Button btnCaptureFrame;
+        private System.Windows.Forms.Button btnSaveResult;
         private System.Windows.Forms.Label lblInput;
         private System.Windows.Forms.Label lblProcessed;
         private System.Windows.Forms.Label lblResult;
@@ -65,6 +68,7 @@
             this.btnLoadBackground = new System.Windows.Forms.Button();
             this.btnSubtract = new System.Windows.Forms.Button();
             this.btnCaptureFrame = new System.Windows.Forms.Button();
+            this.btnSaveResult = new System.Windows.Forms.Button();
             this.lblInput = new System.Windows.Forms.Label();
             this.lblProcessed = new System.Windows.Forms.Label();
             this.lblResult = new System.Windows.Forms.Label();
@@ -77,9 +81,10 @@
             // pictureBox1
             // 
             this.pictureBox1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pictureBox1.Location = new System.Drawing.Point(30, 60);
+            this.pictureBox1.Location = new System.Drawing.Point(45, 75);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(400, 300);
+            this.pictureBox1.Size = new System.Drawing.Size(599, 374);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
@@ -87,9 +92,10 @@
             // pictureBox2
             // 
             this.pictureBox2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pictureBox2.Location = new System.Drawing.Point(470, 60);
+            this.pictureBox2.Location = new System.Drawing.Point(705, 75);
+            this.pictureBox2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(400, 300);
+            this.pictureBox2.Size = new System.Drawing.Size(599, 374);
             this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox2.TabIndex = 1;
             this.pictureBox2.TabStop = false;
@@ -97,15 +103,17 @@
             // pictureBox3
             // 
             this.pictureBox3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pictureBox3.Location = new System.Drawing.Point(910, 60);
+            this.pictureBox3.Location = new System.Drawing.Point(1365, 75);
+            this.pictureBox3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBox3.Name = "pictureBox3";
-            this.pictureBox3.Size = new System.Drawing.Size(400, 300);
+            this.pictureBox3.Size = new System.Drawing.Size(599, 374);
             this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox3.TabIndex = 2;
             this.pictureBox3.TabStop = false;
             // 
             // menuStrip1
             // 
+            this.menuStrip1.GripMargin = new System.Windows.Forms.Padding(2, 2, 0, 2);
             this.menuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.openFileToolStripMenuItem,
@@ -114,7 +122,8 @@
             this.cameraToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(1340, 28);
+            this.menuStrip1.Padding = new System.Windows.Forms.Padding(9, 2, 0, 2);
+            this.menuStrip1.Size = new System.Drawing.Size(2010, 40);
             this.menuStrip1.TabIndex = 3;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -124,20 +133,20 @@
             this.loadToolStripMenuItem,
             this.saveToolStripMenuItem1});
             this.openFileToolStripMenuItem.Name = "openFileToolStripMenuItem";
-            this.openFileToolStripMenuItem.Size = new System.Drawing.Size(65, 24);
+            this.openFileToolStripMenuItem.Size = new System.Drawing.Size(100, 36);
             this.openFileToolStripMenuItem.Text = "Image";
             // 
             // loadToolStripMenuItem
             // 
             this.loadToolStripMenuItem.Name = "loadToolStripMenuItem";
-            this.loadToolStripMenuItem.Size = new System.Drawing.Size(125, 26);
+            this.loadToolStripMenuItem.Size = new System.Drawing.Size(198, 44);
             this.loadToolStripMenuItem.Text = "Load";
             this.loadToolStripMenuItem.Click += new System.EventHandler(this.loadToolStripMenuItem_Click);
             // 
             // saveToolStripMenuItem1
             // 
             this.saveToolStripMenuItem1.Name = "saveToolStripMenuItem1";
-            this.saveToolStripMenuItem1.Size = new System.Drawing.Size(125, 26);
+            this.saveToolStripMenuItem1.Size = new System.Drawing.Size(198, 44);
             this.saveToolStripMenuItem1.Text = "Save";
             this.saveToolStripMenuItem1.Click += new System.EventHandler(this.saveToolStripMenuItem1_Click);
             // 
@@ -148,34 +157,34 @@
             this.invertToolStripMenuItem,
             this.sepiaToolStripMenuItem});
             this.editToolStripMenuItem.Name = "editToolStripMenuItem";
-            this.editToolStripMenuItem.Size = new System.Drawing.Size(49, 24);
+            this.editToolStripMenuItem.Size = new System.Drawing.Size(74, 36);
             this.editToolStripMenuItem.Text = "Edit";
             // 
             // grayToolStripMenuItem
             // 
             this.grayToolStripMenuItem.Name = "grayToolStripMenuItem";
-            this.grayToolStripMenuItem.Size = new System.Drawing.Size(155, 26);
+            this.grayToolStripMenuItem.Size = new System.Drawing.Size(248, 44);
             this.grayToolStripMenuItem.Text = "Greyscale";
             this.grayToolStripMenuItem.Click += new System.EventHandler(this.grayToolStripMenuItem_Click);
             // 
             // invertToolStripMenuItem
             // 
             this.invertToolStripMenuItem.Name = "invertToolStripMenuItem";
-            this.invertToolStripMenuItem.Size = new System.Drawing.Size(155, 26);
+            this.invertToolStripMenuItem.Size = new System.Drawing.Size(248, 44);
             this.invertToolStripMenuItem.Text = "Invert";
             this.invertToolStripMenuItem.Click += new System.EventHandler(this.invertToolStripMenuItem_Click);
             // 
             // sepiaToolStripMenuItem
             // 
             this.sepiaToolStripMenuItem.Name = "sepiaToolStripMenuItem";
-            this.sepiaToolStripMenuItem.Size = new System.Drawing.Size(155, 26);
+            this.sepiaToolStripMenuItem.Size = new System.Drawing.Size(248, 44);
             this.sepiaToolStripMenuItem.Text = "Sepia";
             this.sepiaToolStripMenuItem.Click += new System.EventHandler(this.sepiaToolStripMenuItem_Click);
             // 
             // showHistogramToolStripMenuItem
             // 
             this.showHistogramToolStripMenuItem.Name = "showHistogramToolStripMenuItem";
-            this.showHistogramToolStripMenuItem.Size = new System.Drawing.Size(130, 24);
+            this.showHistogramToolStripMenuItem.Size = new System.Drawing.Size(206, 36);
             this.showHistogramToolStripMenuItem.Text = "Show histogram";
             this.showHistogramToolStripMenuItem.Click += new System.EventHandler(this.showHistogramToolStripMenuItem_Click);
             // 
@@ -185,20 +194,20 @@
             this.onToolStripMenuItem,
             this.offToolStripMenuItem});
             this.cameraToolStripMenuItem.Name = "cameraToolStripMenuItem";
-            this.cameraToolStripMenuItem.Size = new System.Drawing.Size(74, 24);
+            this.cameraToolStripMenuItem.Size = new System.Drawing.Size(115, 36);
             this.cameraToolStripMenuItem.Text = "Camera";
             // 
             // onToolStripMenuItem
             // 
             this.onToolStripMenuItem.Name = "onToolStripMenuItem";
-            this.onToolStripMenuItem.Size = new System.Drawing.Size(112, 26);
+            this.onToolStripMenuItem.Size = new System.Drawing.Size(181, 44);
             this.onToolStripMenuItem.Text = "On";
             this.onToolStripMenuItem.Click += new System.EventHandler(this.onToolStripMenuItem_Click);
             // 
             // offToolStripMenuItem
             // 
             this.offToolStripMenuItem.Name = "offToolStripMenuItem";
-            this.offToolStripMenuItem.Size = new System.Drawing.Size(112, 26);
+            this.offToolStripMenuItem.Size = new System.Drawing.Size(181, 44);
             this.offToolStripMenuItem.Text = "Off";
             this.offToolStripMenuItem.Click += new System.EventHandler(this.offToolStripMenuItem_Click);
             // 
@@ -221,19 +230,32 @@
             // 
             // btnLoadImage
             // 
-            this.btnLoadImage.Location = new System.Drawing.Point(30, 380);
+            this.btnLoadImage.Location = new System.Drawing.Point(45, 475);
+            this.btnLoadImage.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnLoadImage.Name = "btnLoadImage";
-            this.btnLoadImage.Size = new System.Drawing.Size(120, 30);
+            this.btnLoadImage.Size = new System.Drawing.Size(180, 38);
             this.btnLoadImage.TabIndex = 4;
             this.btnLoadImage.Text = "Load Image A";
             this.btnLoadImage.UseVisualStyleBackColor = true;
             this.btnLoadImage.Click += new System.EventHandler(this.btnLoadImage_Click);
+            //
+            // btnSaveResult
+            //
+            this.btnSaveResult.Location = new System.Drawing.Point(1560, 475); // adjust position as needed
+            this.btnSaveResult.Name = "btnSaveResult";
+            this.btnSaveResult.Size = new System.Drawing.Size(180, 38);
+            this.btnSaveResult.TabIndex = 11;
+            this.btnSaveResult.Text = "Save Result";
+            this.btnSaveResult.UseVisualStyleBackColor = true;
+            this.btnSaveResult.Click += new System.EventHandler(this.btnSaveResult_Click);
+            this.Controls.Add(this.btnSaveResult);
             // 
             // btnLoadBackground
             // 
-            this.btnLoadBackground.Location = new System.Drawing.Point(470, 380); // Changed to middle position
+            this.btnLoadBackground.Location = new System.Drawing.Point(705, 475);
+            this.btnLoadBackground.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnLoadBackground.Name = "btnLoadBackground";
-            this.btnLoadBackground.Size = new System.Drawing.Size(140, 30);
+            this.btnLoadBackground.Size = new System.Drawing.Size(210, 38);
             this.btnLoadBackground.TabIndex = 5;
             this.btnLoadBackground.Text = "Load Image B";
             this.btnLoadBackground.UseVisualStyleBackColor = true;
@@ -242,9 +264,10 @@
             // btnSubtract
             // 
             this.btnSubtract.BackColor = System.Drawing.Color.LightBlue;
-            this.btnSubtract.Location = new System.Drawing.Point(910, 380); // Changed to right position
+            this.btnSubtract.Location = new System.Drawing.Point(1365, 475);
+            this.btnSubtract.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnSubtract.Name = "btnSubtract";
-            this.btnSubtract.Size = new System.Drawing.Size(120, 30);
+            this.btnSubtract.Size = new System.Drawing.Size(180, 38);
             this.btnSubtract.TabIndex = 6;
             this.btnSubtract.Text = "Subtract";
             this.btnSubtract.UseVisualStyleBackColor = false;
@@ -252,49 +275,53 @@
             // 
             // btnCaptureFrame
             // 
-            this.btnCaptureFrame.Location = new System.Drawing.Point(160, 380);
+            this.btnCaptureFrame.Location = new System.Drawing.Point(240, 475);
+            this.btnCaptureFrame.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnCaptureFrame.Name = "btnCaptureFrame";
-            this.btnCaptureFrame.Size = new System.Drawing.Size(120, 30);
+            this.btnCaptureFrame.Size = new System.Drawing.Size(180, 38);
             this.btnCaptureFrame.TabIndex = 7;
-            this.btnCaptureFrame.Text = "Capture Frame";
+            this.btnCaptureFrame.Text = "Copy";
             this.btnCaptureFrame.UseVisualStyleBackColor = true;
             this.btnCaptureFrame.Click += new System.EventHandler(this.btnCaptureFrame_Click);
             // 
             // lblInput
             // 
             this.lblInput.AutoSize = true;
-            this.lblInput.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.lblInput.Location = new System.Drawing.Point(30, 40);
+            this.lblInput.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblInput.Location = new System.Drawing.Point(45, 50);
+            this.lblInput.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblInput.Name = "lblInput";
-            this.lblInput.Size = new System.Drawing.Size(69, 20);
+            this.lblInput.Size = new System.Drawing.Size(109, 32);
             this.lblInput.TabIndex = 8;
             this.lblInput.Text = "Image A";
             // 
             // lblProcessed
             // 
             this.lblProcessed.AutoSize = true;
-            this.lblProcessed.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.lblProcessed.Location = new System.Drawing.Point(470, 40);
+            this.lblProcessed.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblProcessed.Location = new System.Drawing.Point(705, 50);
+            this.lblProcessed.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblProcessed.Name = "lblProcessed";
-            this.lblProcessed.Size = new System.Drawing.Size(68, 20);
+            this.lblProcessed.Size = new System.Drawing.Size(107, 32);
             this.lblProcessed.TabIndex = 9;
             this.lblProcessed.Text = "Image B";
             // 
             // lblResult
             // 
             this.lblResult.AutoSize = true;
-            this.lblResult.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.lblResult.Location = new System.Drawing.Point(910, 40);
+            this.lblResult.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblResult.Location = new System.Drawing.Point(1365, 50);
+            this.lblResult.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblResult.Name = "lblResult";
-            this.lblResult.Size = new System.Drawing.Size(53, 20);
+            this.lblResult.Size = new System.Drawing.Size(84, 32);
             this.lblResult.TabIndex = 10;
             this.lblResult.Text = "Result";
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1340, 450);
+            this.ClientSize = new System.Drawing.Size(1600, 900);
             this.Controls.Add(this.lblResult);
             this.Controls.Add(this.lblProcessed);
             this.Controls.Add(this.lblInput);
@@ -307,6 +334,7 @@
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.menuStrip1);
             this.MainMenuStrip = this.menuStrip1;
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "Form1";
             this.Text = "Image Processing";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Form1_FormClosing);
@@ -318,6 +346,7 @@
             this.menuStrip1.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
+
         }
     }
 }
