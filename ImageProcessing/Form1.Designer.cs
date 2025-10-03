@@ -32,6 +32,13 @@ namespace ImageProcessing
         private System.Windows.Forms.Label lblInput;
         private System.Windows.Forms.Label lblProcessed;
         private System.Windows.Forms.Label lblResult;
+        //DPI
+        private System.Windows.Forms.Button btnBlur;
+        private System.Windows.Forms.Button btnGaussian;
+        private System.Windows.Forms.Button btnSharpen;
+        private System.Windows.Forms.Button btnMeanRemove;
+        private System.Windows.Forms.Button btnEmboss;
+
 
         protected override void Dispose(bool disposing)
         {
@@ -241,7 +248,7 @@ namespace ImageProcessing
             //
             // btnSaveResult
             //
-            this.btnSaveResult.Location = new System.Drawing.Point(1560, 475); // adjust position as needed
+            this.btnSaveResult.Location = new System.Drawing.Point(1560, 475);
             this.btnSaveResult.Name = "btnSaveResult";
             this.btnSaveResult.Size = new System.Drawing.Size(180, 38);
             this.btnSaveResult.TabIndex = 11;
@@ -316,6 +323,57 @@ namespace ImageProcessing
             this.lblResult.Size = new System.Drawing.Size(84, 32);
             this.lblResult.TabIndex = 10;
             this.lblResult.Text = "Result";
+            //DPI
+            //
+            // btnBlur
+            //
+            this.btnBlur = new System.Windows.Forms.Button();
+            this.btnBlur.Location = new System.Drawing.Point(890, 530);
+            this.btnBlur.Size = new System.Drawing.Size(120, 38);
+            this.btnBlur.Text = "Blur";
+            this.btnBlur.UseVisualStyleBackColor = true;
+            this.btnBlur.Click += new System.EventHandler(this.btnSmooth_Click);
+            this.Controls.Add(this.btnBlur);
+            //
+            // btnGaussian
+            //
+            this.btnGaussian = new System.Windows.Forms.Button();
+            this.btnGaussian.Location = new System.Drawing.Point(1015, 530);
+            this.btnGaussian.Size = new System.Drawing.Size(120, 38);
+            this.btnGaussian.Text = "Gaussian";
+            this.btnGaussian.UseVisualStyleBackColor = true;
+            this.btnGaussian.Click += new System.EventHandler(this.btnGaussianBlur_Click);
+            this.Controls.Add(this.btnGaussian);
+            //
+            // btnSharpen
+            //
+            this.btnSharpen = new System.Windows.Forms.Button();
+            this.btnSharpen.Location = new System.Drawing.Point(1140, 530);
+            this.btnSharpen.Size = new System.Drawing.Size(120, 38);
+            this.btnSharpen.Text = "Sharpen";
+            this.btnSharpen.UseVisualStyleBackColor = true;
+            this.btnSharpen.Click += new System.EventHandler(this.btnSharpen_Click);
+            this.Controls.Add(this.btnSharpen);
+            //
+            // btnMeanRemove
+            //
+            this.btnMeanRemove = new System.Windows.Forms.Button();
+            this.btnMeanRemove.Location = new System.Drawing.Point(1265, 530);
+            this.btnMeanRemove.Size = new System.Drawing.Size(120, 38);
+            this.btnMeanRemove.Text = "Mean Removal";
+            this.btnMeanRemove.UseVisualStyleBackColor = true;
+            this.btnMeanRemove.Click += new System.EventHandler(this.btnMeanRemoval_Click);
+            this.Controls.Add(this.btnMeanRemove);
+            //
+            // btnEmboss
+            //
+            this.btnEmboss = new System.Windows.Forms.Button();
+            this.btnEmboss.Location = new System.Drawing.Point(1390, 530);
+            this.btnEmboss.Size = new System.Drawing.Size(120, 38);
+            this.btnEmboss.Text = "Emboss";
+            this.btnEmboss.UseVisualStyleBackColor = true;
+            this.btnEmboss.Click += new System.EventHandler(this.btnEmboss_Click);
+            this.Controls.Add(this.btnEmboss);
             // 
             // Form1
             // 

@@ -26,7 +26,7 @@ namespace ImageProcessing
             try
             {
                 base.OnShown(e);
-                this.Size = new Size(1025, 350); // or your desired size
+                this.Size = new Size(1025, 370);
                 this.WindowState = FormWindowState.Normal;
                 videoDevices = new FilterInfoCollection(FilterCategory.VideoInputDevice);
 
@@ -133,7 +133,6 @@ namespace ImageProcessing
             }
         }
 
-        // Menu: Load image for processing
         private void loadToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (openFileDialog1.ShowDialog() == DialogResult.OK)
@@ -142,10 +141,9 @@ namespace ImageProcessing
                 {
                     currentFrame?.Dispose();
                     var image = new Bitmap(openFileDialog1.FileName);
-                    UpdatePictureBox(pictureBox1, image); // Show in left box
-                    UpdatePictureBox(pictureBox2, new Bitmap(image)); // Also copy to middle box for processing
+                    UpdatePictureBox(pictureBox1, image); 
+                    UpdatePictureBox(pictureBox2, new Bitmap(image)); 
                     currentFrame = new Bitmap(image);
-                    MessageBox.Show("Image loaded! You can now apply filters.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 catch (Exception ex)
                 {
@@ -154,17 +152,15 @@ namespace ImageProcessing
             }
         }
 
-        // Button: Load Image A (the GREEN SCREEN image)
         private void btnLoadImage_Click(object sender, EventArgs e)
         {
             if (openFileDialog1.ShowDialog() == DialogResult.OK)
             {
                 try
                 {
-                    imageA?.Dispose(); // This is Image A (green screen)
+                    imageA?.Dispose(); 
                     imageA = new Bitmap(openFileDialog1.FileName);
-                    UpdatePictureBox(pictureBox1, new Bitmap(imageA)); // Show in LEFT box
-                    MessageBox.Show("Image A (Green Screen) loaded!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    UpdatePictureBox(pictureBox1, new Bitmap(imageA)); 
                 }
                 catch (Exception ex)
                 {
@@ -173,17 +169,15 @@ namespace ImageProcessing
             }
         }
 
-        // Button: Load Image B (the ORDINARY background image)
         private void btnLoadBackground_Click(object sender, EventArgs e)
         {
             if (openFileDialog2.ShowDialog() == DialogResult.OK)
             {
                 try
                 {
-                    imageB?.Dispose(); // This is Image B (background)
+                    imageB?.Dispose(); 
                     imageB = new Bitmap(openFileDialog2.FileName);
-                    UpdatePictureBox(pictureBox2, new Bitmap(imageB)); // Show in MIDDLE box
-                    MessageBox.Show("Image B (Background) loaded!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    UpdatePictureBox(pictureBox2, new Bitmap(imageB));
                 }
                 catch (Exception ex)
                 {
@@ -192,7 +186,6 @@ namespace ImageProcessing
             }
         }
 
-        // Button: Perform subtraction
         private void btnSubtract_Click(object sender, EventArgs e)
         {
             if (imageA == null || imageB == null)
@@ -210,7 +203,7 @@ namespace ImageProcessing
 
                 Color green = Color.FromArgb(0, 255, 0);
                 int greygreen = green.G;
-                int threshold = 30; // adjustable threshold
+                int threshold = 30;
 
                 for (int x = 0; x < imageA.Width; x++)
                 {
@@ -238,19 +231,15 @@ namespace ImageProcessing
             }
         }
 
-
-
-        // Capture frame from camera for processing
+        // basically a copy function from pictureBox1 to pictureBox2
         private void btnCaptureFrame_Click(object sender, EventArgs e)
         {
             if (pictureBox1.Image != null && isCameraRunning)
             {
                 try
                 {
-                    // Capture the current frame from PictureBox1 and copy to PictureBox2
                     var capturedFrame = new Bitmap(pictureBox1.Image);
                     UpdatePictureBox(pictureBox2, capturedFrame);
-                    MessageBox.Show("Frame captured! You can now apply filters.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 catch (Exception ex)
                 {
@@ -261,7 +250,7 @@ namespace ImageProcessing
             {
                 try
                 {
-                    // If there's an image in PictureBox1 but camera isn't running, still copy it
+                    // if naay image in PictureBox1 but camera isn't running, still copy it
                     var capturedFrame = new Bitmap(pictureBox1.Image);
                     UpdatePictureBox(pictureBox2, capturedFrame);
                     MessageBox.Show("Image copied to processing area! You can now apply filters.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -277,7 +266,6 @@ namespace ImageProcessing
             }
         }
 
-        // Image processing filters (apply to pictureBox2)
         private void grayToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ApplyFilterToCurrentFrame(ImageProcessor.Grayscale);
@@ -302,7 +290,7 @@ namespace ImageProcessing
         {
             try
             {
-                // If no frame captured yet (no image in pictureBox2), auto-capture from currentFrame or live preview
+                // no image in pictureBox2, auto-capture from currentFrame or live preview
                 if (pictureBox2.Image == null)
                 {
                     if (currentFrame != null)
@@ -431,5 +419,83 @@ namespace ImageProcessing
             imageB?.Dispose();
             currentFrame?.Dispose();
         }
+
+        //DPI
+        private void btnSmooth_Click(object sender, EventArgs e)
+        {
+            if (pictureBox2.Image != null)
+            {
+                Bitmap src = new Bitmap(pictureBox2.Image);
+                ConvMatrix.Smooth(src, 1); 
+                pictureBox2.Image = src;
+                
+            }
+            else
+            {
+                MessageBox.Show("No image loaded.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+
+        private void btnSharpen_Click(object sender, EventArgs e)
+        {
+            if (pictureBox2.Image != null)
+            {
+                Bitmap src = new Bitmap(pictureBox2.Image);
+                ConvMatrix.Sharpen(src, 11); 
+                pictureBox2.Image = src;
+                
+            }
+            else
+            {
+                MessageBox.Show("No image loaded.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnGaussianBlur_Click(object sender, EventArgs e)
+        {
+            if (pictureBox2.Image != null)
+            {
+                Bitmap src = new Bitmap(pictureBox2.Image);
+                ConvMatrix.GaussianBlur(src, 4);
+                pictureBox2.Image = src;
+                
+            }
+            else
+            {
+                MessageBox.Show("No image loaded.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnMeanRemoval_Click(object sender, EventArgs e)
+        {
+            if (pictureBox2.Image != null)
+            {
+                Bitmap src = new Bitmap(pictureBox2.Image);
+                ConvMatrix.MeanRemoval(src, 9); 
+                pictureBox2.Image = src;
+            
+            }
+            else
+            {
+                MessageBox.Show("No image loaded.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnEmboss_Click(object sender, EventArgs e)
+        {
+            if (pictureBox2.Image != null)
+            {
+                Bitmap src = new Bitmap(pictureBox2.Image);
+                ConvMatrix.Emboss(src, 4);
+                pictureBox2.Image = src;
+            }
+            else
+            {
+                MessageBox.Show("No image loaded.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+
     }
 }
